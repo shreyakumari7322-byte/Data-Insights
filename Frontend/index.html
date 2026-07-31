@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Insight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        InsightLens
+      </div>
+      <nav class="mode-nav" role="tablist" aria-label="Choose analysis mode">
+        <button class="mode-btn" data-mode="quick" role="tab" aria-selected="true">Quick Insights</button>
+        <button class="mode-btn" data-mode="business" role="tab" aria-selected="false">Small Business</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>See what your numbers<br>are trying to tell you.</h1>
+      <p class="hero-sub">Paste your data. Get plain-English insight in seconds.</p>
+    </div>
+  </section>
+
+  <section class="input-section">
+    <div class="wrap">
+      <div class="input-card">
+        <h2 id="input-heading">Drop in your data</h2>
+        <p id="input-help">Paste CSV text — first row as headers.</p>
+
+        <textarea id="data-input" spellcheck="false" placeholder="date,category,amount&#10;2026-01-02,groceries,840&#10;2026-01-04,transport,120"></textarea>
+
+        <div class="input-actions">
+          <div class="sample-buttons">
+            <button class="btn-ghost" id="sample-personal" type="button">Try: Personal expenses</button>
+            <button class="btn-ghost" id="sample-shop" type="button">Try: Small shop sales</button>
+          </div>
+          <button class="btn-primary" id="analyze-btn" type="button">Analyze</button>
+        </div>
+        <p class="input-error" id="input-error" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-section" id="results-section" hidden>
+    <div class="wrap">
+      <p class="eyebrow" id="results-mode-label">quick insights</p>
+      <h2>Here's what stood out</h2>
+
+      <div class="stat-strip" id="stat-strip"></div>
+
+      <div class="results-grid">
+        <div>
+          <h3 class="col-heading">Insights</h3>
+          <div class="insight-cards" id="insight-cards"></div>
+        </div>
+        <div class="viz-column">
+          <div class="viz-card">
+            <p class="viz-caption" id="trend-caption">Trend</p>
+            <canvas id="trend-canvas" width="420" height="160"></canvas>
+          </div>
+          <div class="viz-card">
+            <p class="viz-caption" id="breakdown-caption">Breakdown</p>
+            <div id="breakdown-bars" class="breakdown-bars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>InsightLens</p></div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
